@@ -67,11 +67,12 @@ jobs:
         if: failure()
         run: docker compose logs --tail=200
 
-  audit:
+   audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm audit --audit-level=high
+      - working-directory: tests
+        run: npm audit --audit-level=high
 
   tipos:
       runs-on: ubuntu-latest
