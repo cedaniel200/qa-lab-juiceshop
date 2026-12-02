@@ -1,12 +1,7 @@
 name: CI
 
-concurrency:  # 2 · nivel del workflow
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 on:
   pull_request:
-    paths-ignore: ['**.md', 'docs/**']  
   push:
     branches: [main]
 
