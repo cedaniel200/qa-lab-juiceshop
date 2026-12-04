@@ -4,14 +4,14 @@ import { expect } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { ScreenplayWorld } from "../screenplay/cucumber/screenplay_world";
 
-When('', async function (this:ScreenplayWorld) {
+When('se audita la accesibilidad de la página', async function (this:ScreenplayWorld) {
     this.auditoria = await new AxeBuilder({ page: this.page })
     // tags disponibles: wcag2a · wcag2aa · wcag2aaa  (+ wcag21aa, wcag22aa por versión)
     .withTags(['wcag2a', 'wcag2aa'])
     .analyze()
 })
 
-Then('', async function (this:ScreenplayWorld) {
+Then('el reporte queda guardado', async function (this:ScreenplayWorld) {
     mkdirSync('reports', { recursive: true })
     writeFileSync('reports/a11y.json', JSON.stringify(this.auditoria!.violations, null, 2))
 
@@ -21,7 +21,7 @@ Then('', async function (this:ScreenplayWorld) {
     }
 })
 
-Then('', async function (this:ScreenplayWorld) {
+Then('no hay violaciones de nivel A', async function (this:ScreenplayWorld) {
     const nivelA = this.auditoria!.violations.filter((v) => v.tags.includes('wcag2a'))
     expect(nivelA).toHaveLength(0)
 })
