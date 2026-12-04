@@ -66,3 +66,24 @@ jobs:
       - name: 9. Logs si algo falla
         if: failure()
         run: docker compose logs --tail=200
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: tests
+        run: npm audit --audit-level=high
+
+  tipos:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - uses: actions/setup-node@v4
+          with:
+            node-version: 22
+            cache: npm
+            cache-dependency-path: tests/package-lock.json
+        - working-directory: tests
+          run: npm ci
+        - working-directory: tests
+          run: npx tsc --noEmit
