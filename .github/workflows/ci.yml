@@ -88,7 +88,6 @@ jobs:
         - working-directory: tests
           run: npx tsc --noEmit
 
-  codeql:
     runs-on: ubuntu-latest
     permissions:
       security-events: write
