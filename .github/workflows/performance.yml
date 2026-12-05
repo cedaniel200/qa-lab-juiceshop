@@ -1,0 +1,37 @@
+name: Performance
+
+on:
+  workflow_dispatch:
+    inputs:
+      escenario:
+        type: choice
+        options: [smoke, load]
+        default: load
+
+jobs:
+  carga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - run: docker compose up -d
+      - run: |
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/ > /dev/null && exit 0
+            sleep 2
+          done
+          exit 1
+      - name: Test Performance
+        run: |
+          mkdir -p reports
+          ESC="${{ inputs.escenario || 'load' }}"
+          echo "Escenario: $ESC"
+          k6 run -e BASE_URL=http://localhost:3000 \
+            --summary-export="reports/$ESC.json" \
+            "performance/$ESC.js"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k6-${{ inputs.escenario || 'load' }}
+          path: reports/
