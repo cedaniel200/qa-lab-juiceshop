@@ -27,7 +27,7 @@ jobs:
       - run: |
           mkdir -p reports
           k6 run -e BASE_URL=http://localhost:3000 \
-            --summary-export=reports/${{ inputs.escenario }}.json \
+            --summary-export=reports/${{ inputs.escenario || 'load' }}.json \
             performance/${{ inputs.escenario }}.js
       - uses: actions/upload-artifact@v4
         if: always()
