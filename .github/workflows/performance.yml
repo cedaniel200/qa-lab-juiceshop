@@ -26,9 +26,11 @@ jobs:
           exit 1
       - run: |
           mkdir -p reports
+          ESC="${{ inputs.escenario || 'load' }}"
+          echo "Escenario: $ESC"
           k6 run -e BASE_URL=http://localhost:3000 \
-            --summary-export=reports/${{ inputs.escenario || 'load' }}.json \
-            performance/${{ inputs.escenario }}.js
+            --summary-export="reports/$ESC.json" \
+            "performance/$ESC.js"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
