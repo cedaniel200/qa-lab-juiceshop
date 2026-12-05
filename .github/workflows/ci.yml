@@ -60,7 +60,7 @@ jobs:
           test -f features/a11y.feature
           npx cucumber-js features/a11y.feature
 
-            - uses: grafana/setup-k6-action@v1
+      - uses: grafana/setup-k6-action@v1
       - name: 8. Smoke de k6 (60 s)
         run: |
           mkdir -p tests/reports
