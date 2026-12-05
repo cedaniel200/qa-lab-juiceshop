@@ -24,7 +24,8 @@ jobs:
             sleep 2
           done
           exit 1
-      - run: |
+      - name: Test Performance
+        run: |
           mkdir -p reports
           ESC="${{ inputs.escenario || 'load' }}"
           echo "Escenario: $ESC"
