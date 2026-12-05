@@ -5,7 +5,8 @@ on:
     inputs:
       escenario:
         type: choice
-        options: [load, stress]
+        options: [smoke, load]
+        default: load
 
 jobs:
   carga:
