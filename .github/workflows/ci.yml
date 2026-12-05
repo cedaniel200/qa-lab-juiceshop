@@ -60,7 +60,15 @@ jobs:
           test -f features/a11y.feature
           npx cucumber-js features/a11y.feature
 
-      - name: 8. Guardar evidencias
+            - uses: grafana/setup-k6-action@v1
+      - name: 8. Smoke de k6 (60 s)
+        run: |
+          mkdir -p tests/reports
+          k6 run -e BASE_URL=http://localhost:3000 \
+            --summary-export=tests/reports/k6-smoke.json \
+            performance/smoke.js
+
+      - name: 9. Guardar evidencias
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -72,7 +80,7 @@ jobs:
             tests/test-results/
           retention-days: 7
 
-      - name: 9. Logs si algo falla
+      - name: 10. Logs si algo falla
         if: failure()
         run: docker compose logs --tail=200
 
